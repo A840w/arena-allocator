@@ -5,7 +5,7 @@
 void Aint(Arena *arena, size_t size){
    arena->base = (char*)malloc(size);
    arena->size= size;
-   arena-> offset=0; 
+   arena-> offset=0;
 }
 
 static size_t align_up(size_t ptr, size_t align) {
@@ -20,4 +20,15 @@ if(aligned + size > arena->size) return NULL;
 void* ptr = arena->base + aligned;
 arena->offset = aligned + size;
 return ptr;
+}
+
+void Areset(Arena *arena){
+   arena->offset=0;
+}
+
+void Afree(Arena *arena){
+    free(arena->base);
+    arena->base = NULL;
+    arena->offset = 0;
+    arena->size = 0;
 }
